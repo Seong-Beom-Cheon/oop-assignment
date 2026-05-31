@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>대학 구성원 OOP 다형성 시각화</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .node-card { transition: all 0.2s ease-in-out; }
+        .node-card:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); cursor: pointer; }
+        .connector-line { width: 2px; height: 30px; background-color: #cbd5e1; margin: 0 auto; }
+        .horizontal-line { height: 2px; width: 50%; background-color: #cbd5e1; margin: 0 auto; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen p-8 text-slate-800">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row gap-8">
+        
+        <div class="flex-1 bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-xl font-bold mb-6 text-center text-slate-700">OOP 상속 구조 (UML Visualization)</h2>
+            
+            <div class="flex flex-col items-center">
+                <div class="node-card w-64 bg-slate-100 border-2 border-slate-300 p-4 rounded-lg text-center" onclick="showPolymorphism('UnivMemberADT')">
+                    <div class="text-xs font-semibold text-slate-500 mb-1">«Interface / ADT»</div>
+                    <div class="font-bold text-lg">UnivMemberADT</div>
+                    <div class="text-xs text-slate-600 mt-2">+ member_id<br>+ name<br>+ get_role()<br>+ perform_duty()</div>
+                </div>
+
+                <div class="connector-line"></div>
+
+                <div class="node-card w-64 bg-blue-50 border-2 border-blue-300 p-4 rounded-lg text-center" onclick="showPolymorphism('UniversityMember')">
+                    <div class="text-xs font-semibold text-blue-500 mb-1">Base Class</div>
+                    <div class="font-bold text-lg text-blue-900">UniversityMember</div>
+                    <div class="text-xs text-blue-700 mt-2">- __department<br>+ get_role()<br>+ perform_duty()</div>
+                </div>
+
+                <div class="connector-line"></div>
+                
+                <div class="w-full flex justify-center items-start relative mt-4">
+                    <div class="absolute top-0 w-1/2 h-[2px] bg-slate-300"></div>
+                    
+                    <div class="flex w-full max-w-md justify-between pt-4 relative">
+                        <div class="absolute top-[-16px] left-0 w-[2px] h-4 bg-slate-300"></div>
+                        <div class="absolute top-[-16px] right-0 w-[2px] h-4 bg-slate-300"></div>
+                        
+                        <div class="node-card w-48 bg-emerald-50 border-2 border-emerald-300 p-4 rounded-lg text-center" onclick="showPolymorphism('Student')">
+                            <div class="text-xs font-semibold text-emerald-500 mb-1">Derived Class</div>
+                            <div class="font-bold text-lg text-emerald-900">Student</div>
+                            <div class="text-xs text-emerald-700 mt-2">- __major<br>- __gpa<br>+ get_role()<br>+ perform_duty()</div>
+                        </div>
+                        
+                        <div class="node-card w-48 bg-purple-50 border-2 border-purple-300 p-4 rounded-lg text-center" onclick="showPolymorphism('Professor')">
+                            <div class="text-xs font-semibold text-purple-500 mb-1">Derived Class</div>
+                            <div class="font-bold text-lg text-purple-900">Professor</div>
+                            <div class="text-xs text-purple-700 mt-2">- __research_field<br><br>+ get_role()<br>+ perform_duty()</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col">
+            <h2 class="text-xl font-bold mb-4 text-slate-700">다형성 실행 결과 (Polymorphism)</h2>
+            <div id="default-msg" class="flex-1 flex items-center justify-center text-slate-400 text-sm border-2 border-dashed border-slate-200 rounded-lg">
+                좌측의 클래스 노드를 클릭하여 결과를 확인하세요.
+            </div>
+            
+            <div id="result-panel" class="hidden flex-col gap-4">
+                <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <h3 class="text-sm font-bold text-slate-500 mb-1">선택된 클래스</h3>
+                    <p id="res-class-name" class="text-lg font-bold text-slate-800"></p>
+                    <p id="res-class-desc" class="text-sm text-slate-600 mt-1"></p>
+                </div>
+                
+                <div class="bg-slate-900 p-5 rounded-lg shadow-inner text-green-400 font-mono text-sm leading-relaxed">
+                    <div class="flex items-center gap-2 mb-3 border-b border-slate-700 pb-2">
+                        <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                        <span class="text-slate-400 ml-2">Terminal Output</span>
+                    </div>
+                    <div>> member.get_role()</div>
+                    <div id="res-role" class="text-white mb-4 ml-4"></div>
+                    
+                    <div>> member.perform_duty()</div>
+                    <div id="res-duty" class="text-white ml-4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const oopData = {
+            UnivMemberADT: {
+                name: "UnivMemberADT",
+                desc: "추상 클래스(인터페이스). 객체 생성 불가.",
+                role: "AttributeError: Can't instantiate abstract class",
+                duty: "AttributeError: Can't instantiate abstract class"
+            },
+            UniversityMember: {
+                name: "UniversityMember",
+                desc: "기본 구성원 객체 (member_id: U001, name: 홍길동, dept: 본부)",
+                role: "일반 구성원",
+                duty: "[홍길동] 대학의 발전을 위해 기본 업무를 수행합니다."
+            },
+            Student: {
+                name: "Student",
+                desc: "학생 객체 (member_id: S20230001, name: 김학생, dept: 공과대학, major: 컴퓨터공학과, gpa: 3.8)",
+                role: "학생 (Student)",
+                duty: "[김학생] 공과대학 컴퓨터공학과 전공 학업에 매진하며, 현재 학점은 3.8입니다."
+            },
+            Professor: {
+                name: "Professor",
+                desc: "교수 객체 (member_id: P20100001, name: 박교수, dept: 공과대학, field: 인공지능)",
+                role: "교수 (Professor)",
+                duty: "[박교수] 공과대학에서 '인공지능' 분야의 연구를 진행하고 학생들을 지도합니다."
+            }
+        };
+
+        function showPolymorphism(className) {
+            document.getElementById('default-msg').classList.add('hidden');
+            document.getElementById('result-panel').classList.remove('hidden');
+            document.getElementById('result-panel').classList.add('flex');
+
+            const data = oopData[className];
+            document.getElementById('res-class-name').textContent = data.name;
+            document.getElementById('res-class-desc').textContent = data.desc;
+            document.getElementById('res-role').textContent = data.role;
+            document.getElementById('res-duty').textContent = data.duty;
+        }
+    </script>
+</body>
+</html>
