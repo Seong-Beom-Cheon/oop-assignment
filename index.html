@@ -9,27 +9,26 @@
     <style>
         body { font-family: 'Pretendard', 'Segoe UI', sans-serif; background-color: #f8fafc; }
         .node-card { 
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); 
             cursor: pointer;
             position: relative;
             overflow: hidden;
+            user-select: none;
         }
+        .node-card:active { transform: scale(0.97); }
         .node-card::before {
             content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
             background: transparent; transition: background 0.3s ease;
         }
         .node-card:hover { transform: translateY(-4px); box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.1); }
         
-        /* 선택된 노드 하이라이트 효과 */
-        .node-active { ring: 2px; ring-offset: 2px; transform: scale(1.02); }
-        .active-adt { border-color: #94a3b8; box-shadow: 0 0 15px rgba(148, 163, 184, 0.4); }
-        .active-base { border-color: #3b82f6; box-shadow: 0 0 15px rgba(59, 130, 246, 0.4); }
-        .active-student { border-color: #10b981; box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
-        .active-prof { border-color: #8b5cf6; box-shadow: 0 0 15px rgba(139, 92, 246, 0.4); }
+        .active-adt { border-color: #94a3b8; box-shadow: 0 0 15px rgba(148, 163, 184, 0.4); transform: scale(1.02); }
+        .active-base { border-color: #3b82f6; box-shadow: 0 0 15px rgba(59, 130, 246, 0.4); transform: scale(1.02); }
+        .active-student { border-color: #10b981; box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); transform: scale(1.02); }
+        .active-prof { border-color: #8b5cf6; box-shadow: 0 0 15px rgba(139, 92, 246, 0.4); transform: scale(1.02); }
 
         .connector-line { width: 2px; height: 35px; background: linear-gradient(to bottom, #cbd5e1, #94a3b8); margin: 0 auto; }
         
-        /* 터미널 커서 깜빡임 애니메이션 */
         .cursor::after {
             content: '█'; animation: blink 1s step-start infinite; color: #4ade80; margin-left: 2px;
         }
@@ -43,14 +42,17 @@
         
         <!-- 좌측: UML 다이어그램 패널 -->
         <div class="flex-[1.2] bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
-            <div class="flex items-center gap-3 mb-8 border-b pb-4">
-                <i class="fa-solid fa-sitemap text-2xl text-indigo-500"></i>
-                <h2 class="text-2xl font-bold text-slate-800 tracking-tight">OOP 상속 구조 시각화</h2>
+            <div class="flex items-center justify-between mb-8 border-b pb-4">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-sitemap text-2xl text-indigo-500"></i>
+                    <h2 class="text-2xl font-bold text-slate-800 tracking-tight">OOP 상속 구조 시각화</h2>
+                </div>
+                <div class="text-xs bg-slate-100 text-slate-500 px-2 py-1 rounded border border-slate-200">Click Nodes!</div>
             </div>
             
             <div class="flex flex-col items-center select-none pt-4">
                 <!-- ADT -->
-                <div id="node-UnivMemberADT" class="node-card w-72 bg-slate-50 border-2 border-slate-200 p-5 rounded-xl text-center" onclick="executePolymorphism('UnivMemberADT', this)">
+                <div class="node-card w-72 bg-slate-50 border-2 border-slate-200 p-5 rounded-xl text-center" onclick="executePolymorphism('UnivMemberADT', this)">
                     <div class="text-xs font-bold text-slate-500 mb-2 tracking-widest uppercase">«Interface / ADT»</div>
                     <div class="font-black text-xl text-slate-700 mb-3"><i class="fa-solid fa-cube mr-2"></i>UnivMemberADT</div>
                     <div class="text-left bg-white p-3 rounded border border-slate-100 space-y-1">
@@ -64,8 +66,8 @@
                 <div class="connector-line"></div>
 
                 <!-- Base Class -->
-                <div id="node-UniversityMember" class="node-card w-72 bg-blue-50/50 border-2 border-blue-200 p-5 rounded-xl text-center" onclick="executePolymorphism('UniversityMember', this)">
-                    <div class="text-xs font-bold text-blue-500 mb-2 tracking-widest uppercase">Base Class</div>
+                <div class="node-card w-72 bg-blue-50/50 border-2 border-blue-200 p-5 rounded-xl text-center" onclick="executePolymorphism('UniversityMember', this)">
+                    <div class="text-xs font-bold text-blue-500 mb-2 tracking-widest uppercase">Base Class (General Staff)</div>
                     <div class="font-black text-xl text-blue-800 mb-3"><i class="fa-solid fa-users mr-2"></i>UniversityMember</div>
                     <div class="text-left bg-white p-3 rounded border border-blue-100 space-y-1">
                         <div class="text-xs text-slate-500 line-through">implements ADT properties</div>
@@ -86,7 +88,7 @@
                         <div class="absolute top-[-24px] right-[20%] w-[2px] h-6 bg-slate-300"></div>
                         
                         <!-- Derived 1: Student -->
-                        <div id="node-Student" class="node-card w-64 bg-emerald-50/50 border-2 border-emerald-200 p-5 rounded-xl text-center mx-auto" onclick="executePolymorphism('Student', this)">
+                        <div class="node-card w-64 bg-emerald-50/50 border-2 border-emerald-200 p-5 rounded-xl text-center mx-auto" onclick="executePolymorphism('Student', this)">
                             <div class="text-xs font-bold text-emerald-500 mb-2 tracking-widest uppercase">Derived Class</div>
                             <div class="font-black text-xl text-emerald-800 mb-3"><i class="fa-solid fa-user-graduate mr-2"></i>Student</div>
                             <div class="text-left bg-white p-3 rounded border border-emerald-100 space-y-1">
@@ -98,7 +100,7 @@
                         </div>
                         
                         <!-- Derived 2: Professor -->
-                        <div id="node-Professor" class="node-card w-64 bg-purple-50/50 border-2 border-purple-200 p-5 rounded-xl text-center mx-auto" onclick="executePolymorphism('Professor', this)">
+                        <div class="node-card w-64 bg-purple-50/50 border-2 border-purple-200 p-5 rounded-xl text-center mx-auto" onclick="executePolymorphism('Professor', this)">
                             <div class="text-xs font-bold text-purple-500 mb-2 tracking-widest uppercase">Derived Class</div>
                             <div class="font-black text-xl text-purple-800 mb-3"><i class="fa-solid fa-chalkboard-user mr-2"></i>Professor</div>
                             <div class="text-left bg-white p-3 rounded border border-purple-100 space-y-1">
@@ -120,84 +122,92 @@
                     <i class="fa-solid fa-bolt text-2xl text-amber-400"></i>
                     <h2 class="text-2xl font-bold text-slate-800 tracking-tight">다형성 실행 결과</h2>
                 </div>
-                <span class="text-xs font-bold bg-slate-100 text-slate-500 px-3 py-1 rounded-full">Interactive</span>
+                <span class="text-xs font-bold bg-slate-100 text-slate-500 px-3 py-1 rounded-full border border-slate-200 shadow-sm" id="instance-counter">Instances: 0</span>
             </div>
             
-            <div id="default-msg" class="flex-1 flex flex-col items-center justify-center text-slate-400 bg-slate-50 rounded-xl border-2 border-dashed border-slate-200">
-                <i class="fa-solid fa-arrow-pointer text-4xl mb-3 text-slate-300"></i>
+            <div id="default-msg" class="flex-1 flex flex-col items-center justify-center text-slate-400 bg-slate-50 rounded-xl border-2 border-dashed border-slate-200 transition-all duration-300">
+                <i class="fa-solid fa-layer-group text-4xl mb-3 text-slate-300"></i>
                 <p>좌측 다이어그램에서 클래스 노드를 클릭하세요.</p>
-                <p class="text-sm mt-2">오버라이딩된 메서드가 동적으로 바인딩됩니다.</p>
+                <p class="text-sm mt-2">각 클래스의 무작위 객체가 동적 생성되어 출력됩니다.</p>
             </div>
             
-            <div id="result-panel" class="hidden flex-col h-full space-y-6">
+            <div id="result-panel" class="hidden flex-col h-full space-y-6 animate-fade-in">
                 <!-- 인스턴스 정보 -->
                 <div class="bg-gradient-to-r from-slate-50 to-white p-5 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
                     <div class="absolute right-0 top-0 w-24 h-24 bg-indigo-50 rounded-bl-full -z-10"></div>
                     <div class="flex items-center gap-2 mb-2">
-                        <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2 py-1 rounded">Instantiated Object</span>
+                        <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2 py-1 rounded"><i class="fa-solid fa-microchip mr-1"></i>Instantiated Object</span>
                     </div>
                     <h3 id="res-class-name" class="text-2xl font-black text-slate-800 font-mono"></h3>
-                    <p id="res-class-desc" class="text-sm text-slate-600 mt-2 font-medium"></p>
+                    <p id="res-class-desc" class="text-sm text-slate-600 mt-2 font-medium break-keep leading-relaxed"></p>
                 </div>
                 
                 <!-- 가상 터미널 UI -->
                 <div class="flex-1 bg-[#1e1e2e] rounded-xl shadow-2xl flex flex-col overflow-hidden border border-slate-700">
-                    <!-- 터미널 헤더 -->
                     <div class="bg-[#181825] px-4 py-3 flex items-center justify-between border-b border-slate-700/50">
                         <div class="flex gap-2">
                             <div class="w-3 h-3 rounded-full bg-[#f38ba8]"></div>
                             <div class="w-3 h-3 rounded-full bg-[#f9e2af]"></div>
                             <div class="w-3 h-3 rounded-full bg-[#a6e3a1]"></div>
                         </div>
-                        <div class="text-xs font-mono text-slate-400">python3 main.py</div>
+                        <div class="text-xs font-mono text-slate-400">python3 poly_test.py</div>
                         <div></div>
                     </div>
                     
-                    <!-- 터미널 본문 -->
                     <div class="p-5 font-mono text-sm leading-relaxed overflow-y-auto">
                         <div class="text-[#89b4fa] font-bold mb-1">$ member.get_role()</div>
                         <div id="res-role" class="text-[#cdd6f4] mb-6 pl-4 border-l-2 border-slate-700"></div>
                         
                         <div class="text-[#89b4fa] font-bold mb-1">$ member.perform_duty()</div>
-                        <div id="res-duty" class="text-[#a6e3a1] pl-4 border-l-2 border-[#a6e3a1]/30 min-h-[60px]"></div>
+                        <div id="res-duty" class="text-[#a6e3a1] pl-4 border-l-2 border-[#a6e3a1]/30 min-h-[80px]"></div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <script>
-        const oopData = {
-            UnivMemberADT: {
-                name: "UnivMemberADT",
-                desc: "추상 클래스. @abstractmethod 선언으로 인해 인스턴스화가 불가능합니다.",
-                role: "TypeError: Can't instantiate abstract class UnivMemberADT with abstract methods get_role, perform_duty",
-                duty: "Exception aborted execution.",
-                color: "active-adt"
-            },
-            UniversityMember: {
-                name: "UniversityMember",
-                desc: "Base 인스턴스 (member_id: 'U001', name: '홍길동', dept: '본부')",
-                role: "일반 구성원",
-                duty: "[홍길동] 대학의 발전을 위해 기본 업무를 수행합니다.",
-                color: "active-base"
-            },
-            Student: {
-                name: "Student",
-                desc: "Student 인스턴스 (member_id: 'S2023', name: '김학생', major: '컴퓨터공학', gpa: 3.8)",
-                role: "학생 (Student)",
-                duty: "[김학생] 공과대학 컴퓨터공학과 전공 학업에 매진하며, 현재 학점은 3.8입니다.",
-                color: "active-student"
-            },
-            Professor: {
-                name: "Professor",
-                desc: "Professor 인스턴스 (member_id: 'P2010', name: '박교수', research_field: '인공지능')",
-                role: "교수 (Professor)",
-                duty: "[박교수] 공과대학에서 '인공지능' 분야의 연구를 진행하고 학생들을 지도합니다.",
-                color: "active-prof"
-            }
-        };
+    <style>
+        .animate-fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
 
+    <script>
+        // 교직원/행정 데이터 (Base Class 용)
+        const staffNames = ["김행정", "이교무", "박입학", "최총무", "정시설", "강보안", "조사서", "윤연구", "장재무", "임전산"];
+        const staffDepts = ["교무처", "학생처", "입학처", "총무처", "시설관리팀", "정보통신팀", "중앙도서관", "산학협력단"];
+        const staffRoles = ["일반 교직원", "학사 조교", "행정 직원", "사서", "시스템 관리자", "연구원"];
+
+        // 숭실대학교 컴퓨터학과 교수 데이터
+        const professorsList = [
+            { name: "김철홍", field: "컴퓨터시스템(고성능시스템, 모바일시스템...)" },
+            { name: "나현숙", field: "알고리즘, 계산기하학, 정보이론..." },
+            { name: "박동주", field: "데이터베이스, 멀티미디어 데이터베이스..." },
+            { name: "송현주", field: "인간-컴퓨터 상호작용, 기계학습" },
+            { name: "신용태", field: "컴퓨터 네트워크, 그룹통신, 분산 컴퓨팅..." },
+            { name: "유용석", field: "인공지능, 계산 뇌과학, 자연어 처리" },
+            { name: "이정진", field: "Deep Learning, Augmented Reality..." },
+            { name: "이현욱", field: "기계학습, 인공지능, 설명 가능한 인공지능(XAI)..." },
+            { name: "조은상", field: "컴퓨터 네트워크, 보안, 인공지능" },
+            { name: "천명준", field: "컴퓨터 아키텍처, 메모리 시스템, 저장장치..." },
+            { name: "최봉준", field: "사물인터넷, 에너지 시스템, 분산컴퓨팅..." },
+            { name: "최승훈", field: "운영체제, 시스템소프트웨어, 온디바이스 AI..." },
+            { name: "홍지만", field: "운영체제, 시스템보안, 임베디드 소프트웨어..." },
+            { name: "황규백", field: "기계학습, 생물정보학" },
+            { name: "김익수", field: "시스템보안, 네트워크 보안, 정보보호" },
+            { name: "김임범", field: "수치해석 알고리즘, 고성능컴퓨팅(HPC)" },
+            { name: "문성필", field: "Information Visualization, Persuasive Tech..." },
+            { name: "유상헌", field: "대형언어모델(LLM) 및 Vision Transformer 기반 AI..." },
+            { name: "이제영", field: "EEG, 이미지 생성 모델, Computer Vision..." },
+            { name: "최지웅", field: "분산/병렬처리, 지식정보 시스템, 비즈니스 인텔리전스" },
+            { name: "박진수", field: "Mobile Application Processor, 머신러닝/NPU" },
+            { name: "신정환", field: "Embedded Software Security Solution" },
+            { name: "최중규", field: "시스템 반도체(System On Chip, SOC)" }
+        ];
+
+        // 학생 데이터
+        const studentNames = ["천성범", "김민수", "이서연", "박지훈", "최유진", "정현우", "강민지", "조영호", "윤서아", "장도윤", "임하은", "한건우", "오수아", "서준서", "신지우", "권민재", "황서연", "안시우", "송지민", "전은우", "홍수아", "고유찬", "문가윤", "양도현", "배서윤", "백준호", "허지유", "남건", "심아린", "노은호"];
+
+        let instanceCount = 0;
         let typingTimeout;
 
         function clearActiveNodes() {
@@ -206,25 +216,78 @@
             });
         }
 
+        function generateId(prefix) {
+            return prefix + Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+        }
+
+        function instantiateObject(className) {
+            if (className === 'UnivMemberADT') {
+                return {
+                    name: "UnivMemberADT",
+                    desc: "추상 클래스(ABC). @abstractmethod 선언으로 인해 인스턴스화가 원천 차단됩니다.",
+                    role: "TypeError: Can't instantiate abstract class UnivMemberADT",
+                    duty: "Exception aborted execution.",
+                    color: "active-adt",
+                    isError: true
+                };
+            }
+            if (className === 'UniversityMember') {
+                const sName = staffNames[Math.floor(Math.random() * staffNames.length)];
+                const dept = staffDepts[Math.floor(Math.random() * staffDepts.length)];
+                const role = staffRoles[Math.floor(Math.random() * staffRoles.length)];
+                return {
+                    name: "UniversityMember",
+                    desc: `Base 인스턴스 (member_id: '${generateId('U202')}', name: '${sName}', dept: '숭실대학교 ${dept}')`,
+                    role: `일반 구성원 (${role})`,
+                    duty: `[${sName}] ${dept} 소속으로 대학의 발전을 위해 행정 및 지원 업무를 수행합니다.`,
+                    color: "active-base",
+                    isError: false
+                };
+            }
+            if (className === 'Student') {
+                const sName = studentNames[Math.floor(Math.random() * studentNames.length)];
+                const gpa = (Math.random() * (4.5 - 2.5) + 2.5).toFixed(2);
+                return {
+                    name: "Student",
+                    desc: `Student 인스턴스 (member_id: '${generateId('S2026')}', name: '${sName}', major: '컴퓨터학부', gpa: ${gpa})`,
+                    role: "학생 (Student)",
+                    duty: `[${sName}] IT대학 컴퓨터학부 전공 학업에 매진하며, 현재 학점은 ${gpa}입니다.`,
+                    color: "active-student",
+                    isError: false
+                };
+            }
+            if (className === 'Professor') {
+                const prof = professorsList[Math.floor(Math.random() * professorsList.length)];
+                return {
+                    name: "Professor",
+                    desc: `Professor 인스턴스 (member_id: '${generateId('P')}', name: '${prof.name}', research_field: '${prof.field}')`,
+                    role: "교수 (Professor)",
+                    duty: `[${prof.name} 교수] 숭실대학교 컴퓨터학과에서 '${prof.field}' 분야의 연구를 진행하고 학생들을 지도합니다.`,
+                    color: "active-prof",
+                    isError: false
+                };
+            }
+        }
+
         function executePolymorphism(className, element) {
-            // UI 트랜지션
-            document.getElementById('default-msg').classList.add('hidden');
+            document.getElementById('default-msg').style.display = 'none';
             document.getElementById('result-panel').classList.remove('hidden');
             document.getElementById('result-panel').classList.add('flex');
 
-            // 노드 하이라이트
             clearActiveNodes();
-            element.classList.add(oopData[className].color);
+            const data = instantiateObject(className);
+            element.classList.add(data.color);
 
-            // 데이터 바인딩
-            const data = oopData[className];
+            instanceCount++;
+            document.getElementById('instance-counter').textContent = `Generated Instances: ${instanceCount}`;
+
             document.getElementById('res-class-name').textContent = data.name;
             document.getElementById('res-class-desc').textContent = data.desc;
             
-            // ADT 에러 시 빨간색 표시
             const roleEl = document.getElementById('res-role');
             roleEl.textContent = data.role;
-            if(className === 'UnivMemberADT') {
+            
+            if(data.isError) {
                 roleEl.classList.replace('text-[#cdd6f4]', 'text-[#f38ba8]');
                 document.getElementById('res-duty').classList.replace('text-[#a6e3a1]', 'text-[#f38ba8]');
             } else {
@@ -232,11 +295,9 @@
                 document.getElementById('res-duty').classList.replace('text-[#f38ba8]', 'text-[#a6e3a1]');
             }
 
-            // 터미널 타이핑 애니메이션 실행
             typeWriter(data.duty, 'res-duty');
         }
 
-        // 터미널 타이핑 효과 함수
         function typeWriter(text, elementId) {
             const el = document.getElementById(elementId);
             el.innerHTML = '<span class="cursor"></span>';
@@ -247,9 +308,9 @@
                 if (i < text.length) {
                     el.innerHTML = text.substring(0, i + 1) + '<span class="cursor"></span>';
                     i++;
-                    typingTimeout = setTimeout(type, 25); // 타이핑 속도 조절
+                    typingTimeout = setTimeout(type, 15);
                 } else {
-                    el.innerHTML = text; // 깜빡임 커서 제거
+                    el.innerHTML = text;
                 }
             }
             type();
