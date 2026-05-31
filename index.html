@@ -42,15 +42,26 @@
         
         <!-- 좌측: UML 다이어그램 패널 -->
         <div class="flex-[1.2] bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
-            <div class="flex items-center justify-between mb-8 border-b pb-4">
+            <div class="flex items-center justify-between mb-4 border-b pb-4">
                 <div class="flex items-center gap-3">
                     <i class="fa-solid fa-sitemap text-2xl text-indigo-500"></i>
                     <h2 class="text-2xl font-bold text-slate-800 tracking-tight">OOP 상속 구조 시각화</h2>
                 </div>
-                <div class="text-xs bg-slate-100 text-slate-500 px-2 py-1 rounded border border-slate-200">Click Nodes!</div>
+                <div class="text-xs bg-indigo-500 text-white font-bold px-3 py-1.5 rounded shadow-sm animate-pulse">Click Nodes! 🖱️</div>
+            </div>
+
+            <!-- 새로 추가된 이용 가이드 박스 -->
+            <div class="bg-indigo-50/50 border border-indigo-100 rounded-xl p-4 mb-6 flex gap-3 items-start shadow-sm">
+                <i class="fa-solid fa-circle-info text-indigo-500 mt-0.5"></i>
+                <div>
+                    <h3 class="font-bold text-indigo-900 mb-1 text-sm">💡 인터랙션 가이드 (Dynamic Instantiation)</h3>
+                    <p class="text-xs text-indigo-700/80 leading-relaxed break-keep">
+                        각 클래스 노드를 <b>반복해서 클릭</b>해 보세요. 하나의 클래스(틀)에서 여러 객체가 생성되는 OOP의 특징을 시각화하기 위해, 클릭 시마다 내장된 숭실대 데이터(교수 22명, 학생 30명, 행정부서) 중 <b>무작위 객체(Random Instance)</b>가 동적으로 생성되어 우측 터미널에 오버라이딩 결과를 출력합니다.
+                    </p>
+                </div>
             </div>
             
-            <div class="flex flex-col items-center select-none pt-4">
+            <div class="flex flex-col items-center select-none pt-2">
                 <!-- ADT -->
                 <div class="node-card w-72 bg-slate-50 border-2 border-slate-200 p-5 rounded-xl text-center" onclick="executePolymorphism('UnivMemberADT', this)">
                     <div class="text-xs font-bold text-slate-500 mb-2 tracking-widest uppercase">«Interface / ADT»</div>
@@ -125,10 +136,14 @@
                 <span class="text-xs font-bold bg-slate-100 text-slate-500 px-3 py-1 rounded-full border border-slate-200 shadow-sm" id="instance-counter">Instances: 0</span>
             </div>
             
-            <div id="default-msg" class="flex-1 flex flex-col items-center justify-center text-slate-400 bg-slate-50 rounded-xl border-2 border-dashed border-slate-200 transition-all duration-300">
-                <i class="fa-solid fa-layer-group text-4xl mb-3 text-slate-300"></i>
-                <p>좌측 다이어그램에서 클래스 노드를 클릭하세요.</p>
-                <p class="text-sm mt-2">각 클래스의 무작위 객체가 동적 생성되어 출력됩니다.</p>
+            <div id="default-msg" class="flex-1 flex flex-col items-center justify-center text-slate-400 bg-slate-50 rounded-xl border-2 border-dashed border-slate-300 transition-all duration-300 p-8 text-center">
+                <div class="bg-white p-4 rounded-full shadow-sm mb-4">
+                    <i class="fa-solid fa-arrow-pointer text-4xl text-indigo-400 animate-bounce"></i>
+                </div>
+                <p class="font-bold text-slate-600 text-lg mb-2">좌측 다이어그램의 노드를 클릭하세요</p>
+                <p class="text-sm text-slate-500 leading-relaxed">
+                    클릭할 때마다 방대한 명단 속에서 <br><b>무작위(Random) 객체가 새롭게 생성</b>되며<br>오버라이딩된 메서드가 동적 바인딩됩니다.
+                </p>
             </div>
             
             <div id="result-panel" class="hidden flex-col h-full space-y-6 animate-fade-in">
